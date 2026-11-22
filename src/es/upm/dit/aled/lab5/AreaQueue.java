@@ -13,6 +13,22 @@ import es.upm.dit.aled.lab5.gui.Position2D;
  * @author rgarciacarmona
  */
 public class AreaQueue extends Area {
-
-	// TODO
+	private Queue<Patient> waitQueue;
+	public AreaQueue(String name, int time, int capacity, Position2D position) {
+		super(name, time, capacity, position);
+		this.waitQueue = new LinkedList<Patient>();
+	}
+	public synchronized void enter(Patient p) {
+		this.waiting++;
+		this.waitQueue.add(p);
+		while(this.numPatients>=this.capacity || this.waitQueue.peek() != p) {
+			try {
+				wait();
+			}catch(InterruptedException e) {}
+	}
+	this.waitQueue.remove();
+	this.waiting--;
+	this.numPatients++;
 }
+}
+
