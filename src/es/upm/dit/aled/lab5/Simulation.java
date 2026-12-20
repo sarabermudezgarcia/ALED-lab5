@@ -56,8 +56,9 @@ public class Simulation {
 		}
 		// Wait until all patient threads have finished
 		for (Patient p : patientsList) {
-			er.waitForDischarge(p);
-		}
+			
+			er.waitForDischarge(p);		
+			}
 		System.out.println("All patients processed. Simulation finished.");
 	}
 }
